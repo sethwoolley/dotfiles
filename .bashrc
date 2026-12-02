@@ -4,7 +4,7 @@ case $- in
       *) return;;
 esac
 
-export EDITOR=vim
+. "$HOME/.config/dotfiles/shell/common.sh"
 
 HISTCONTROL=ignoreboth
 shopt -s histappend
@@ -12,32 +12,7 @@ HISTSIZE=1000
 HISTFILESIZE=2000
 shopt -s checkwinsize
 
-# ALIASES
-alias grep='grep --color=auto'
-alias ls='ls --color=auto'
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
-alias diff='git diff --no-index'
-
 alias resource='source ~/.bashrc'
-alias fkill="ps -ax | fzf | awk '{print $1}' | xargs kill"
-alias imgcat="wezterm imgcat"
-
-alias meq="squeue"
-alias cat="batcat -pP"
-alias bless="batcat --paging=always"
-
-# Stonks
-alias stonks='curl terminal-stocks.dev/ARM,AMD'
-stock() {
-    if [ -z "$1" ]; then
-        echo "Usage: stock SYMBOL"
-        return 1
-    fi
-    curl -s "terminal-stocks.dev/$1"
-}
-
 
 # PROMPT
 host_name() {
@@ -67,10 +42,6 @@ COLOUR_GREEN='\[\e[38;5;40m\]'
 COLOUR_GREEN='\[\e[92;1m\]'
 
 export PS1="\n[ ${COLOUR_YELLOW}\u${COLOUR_RED}@${COLOUR_GREEN}\$(host_name)${COLOUR_RESET} \w${COLOUR_BLUE}\$(git_branch)${COLOUR_RESET} ]\n${COLOUR_GREEN}\$${COLOUR_RESET} "
-
-export PATH=$(realpath ~/bin/):$PATH
-export PATH=$(realpath ~/scripts):$PATH
-export PATH=$(realpath ~/.fzf/bin):$PATH
 
 # use fzf
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash

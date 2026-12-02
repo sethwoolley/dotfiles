@@ -114,4 +114,10 @@ if [ -f "$HOME/.config/dotfiles/.bashrc" ]; then
 fi
 EOF
 
+banner "Connecting zsh dotfiles"
+zsh_source='. "$HOME/.config/dotfiles/.zshrc"'
+if ! grep -Fxq "$zsh_source" "$HOME/.zshrc" 2>/dev/null; then
+    printf '\n%s\n' "$zsh_source" >> "$HOME/.zshrc"
+fi
+
 banner "Done!"
