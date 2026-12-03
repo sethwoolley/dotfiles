@@ -5,21 +5,18 @@ return {
   -- Treesitter
   {
     'nvim-treesitter/nvim-treesitter',
-    version = false,
-    build = ":TSUpdate",
-    event = { "BufReadPost", "BufNewFile" },
-    cmd = { "TSUpdateSync" },
-    dependencies = {
-      'nvim-treesitter/nvim-treesitter-textobjects', -- Additional textobjects for treesitter
-      init = function()
-        require("lazy.core.loader").disable_rtp_plugin("nvim-treesitter-textobjects")
-      end,
-    },
-    opts = {
-      highlight = {
-        enable = true, -- false will disable the whole extension
-      },
-    }
+    branch = 'main',
+    lazy = false,
+    build = ':TSUpdate',
+    config = function()
+      vim.api.nvim_create_autocmd('FileType', {
+        group = vim.api.nvim_create_augroup('dotfiles_treesitter', { clear = true }),
+        callback = function(event)
+          -- Filetypes without an installed parser can use regular syntax.
+          pcall(vim.treesitter.start, event.buf)
+        end,
+      })
+    end,
   },
 
   -- colorscheme
