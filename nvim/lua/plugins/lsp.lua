@@ -4,9 +4,6 @@ return {
     'neovim/nvim-lspconfig',
 
     dependencies = {
-      'williamboman/mason.nvim',
-      'WhoIsSethDaniel/mason-tool-installer.nvim',
-
       { 'j-hui/fidget.nvim', opts = {} },
 
     },
@@ -33,16 +30,14 @@ return {
       local capabilities = vim.lsp.protocol.make_client_capabilities()
       capabilities = vim.tbl_deep_extend('force', capabilities, require('cmp_nvim_lsp').default_capabilities())
 
-      -- LSP server names according to Mason
-      local server_names = {'basedpyright', 'lua-language-server'}
-
-      require('mason').setup()
-      require('mason-tool-installer').setup { ensure_installed = server_names }
-
       -- LSP server configurations according to vim.lsp
       -- { server_name : config }
       local server_configs = {
         basedpyright = {
+          cmd = {
+            vim.fn.expand('~/.local/bin/basedpyright-langserver'),
+            '--stdio',
+          },
           settings = {
             basedpyright = {
               analysis = {
